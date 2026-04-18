@@ -1,0 +1,69 @@
+name: PlannerApp
+options:
+  deploymentTarget:
+    iOS: "26.2"
+  xcodeVersion: "26.2"
+  minimumXcodeGenVersion: 2.44.0
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+
+packages:
+  PlannerCore:
+    path: .
+
+targets:
+  PlannerApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.2"
+    sources:
+      - path: PlannerApp
+    dependencies:
+      - package: PlannerCore
+        product: PlannerCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.Tracking
+        PRODUCT_NAME: Tracking
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        INFOPLIST_KEY_CFBundleName: Tracking
+        INFOPLIST_KEY_CFBundleDisplayName: Tracking
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UILaunchStoryboardName: LaunchScreen
+        INFOPLIST_KEY_NSCalendarsUsageDescription: PlannerApp uses your calendar to auto-sync tasks and update completion status.
+
+  PlannerAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "26.2"
+    sources:
+      - path: PlannerAppTests
+    dependencies:
+      - target: PlannerApp
+    hostApplication: PlannerApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.TrackingTests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+
+schemes:
+  PlannerApp:
+    build:
+      targets:
+        PlannerApp: all
+        PlannerAppTests: [test]
+    test:
+      gatherCoverageData: false
+      targets:
+        - name: PlannerAppTests
+    run:
+      config: Debug
+    archive:
+      config: Release
